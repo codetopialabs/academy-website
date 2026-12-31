@@ -62,14 +62,12 @@ export const referralDiscount: Discount = {
 export type Shape = 'circle' | 'square' | 'triangle' | 'diamond' | 'hexagon'
 // say: easy written pronunciation
 export type Meaning = { origin: string; means: string; why: string; say: string }
+export type GroupId = 'nova' | 'orion' | 'nyota' | 'zenith'
 export type Group = {
-  id: string
+  id: GroupId
   name: string
   meaning: Meaning
-  ages: string
   about: string
-  min: number
-  max: number
   level: number // intensity, 1 to 4
   pace: string
   shape: Shape
@@ -78,6 +76,12 @@ export type Group = {
   accent: string // solid background for highlights
 }
 
+// The age each group starts at. It ends where the next one starts, and Atlas is for adults.
+// Only used until the portal's answer arrives, or when there is none: see ages.ts
+export const startAges: StartAges = { nova: 6, orion: 9, nyota: 12, zenith: 16, atlas: 21 }
+export type StartAges = Record<GroupId | 'atlas', number>
+
+// {ages} is filled in with the group's ages
 export const groups: Group[] = [
   {
     id: 'nova',
@@ -86,12 +90,9 @@ export const groups: Group[] = [
       say: 'NOH-vuh',
       origin: 'Latin',
       means: 'A new star that suddenly lights up.',
-      why: 'A new star is just starting to shine. Ages 6 to 8 are where every learner first lights up.',
+      why: 'A new star is just starting to shine. Ages {ages} are where every learner first lights up.',
     },
-    ages: '6 to 8',
     about: 'Logic and computer basics through play.',
-    min: 6,
-    max: 8,
     level: 1,
     pace: 'Playful',
     shape: 'circle',
@@ -106,12 +107,9 @@ export const groups: Group[] = [
       say: 'oh-RYE-un',
       origin: 'Greek',
       means: 'One of the brightest groups of stars in the sky.',
-      why: 'Orion is easy to spot because it shines so brightly. Ages 9 to 11 is when learners stand out more with their projects.',
+      why: 'Orion is easy to spot because it shines so brightly. Ages {ages} is when learners stand out more with their projects.',
     },
-    ages: '9 to 11',
     about: 'First steps in coding, through games and animation.',
-    min: 9,
-    max: 11,
     level: 2,
     pace: 'Hands-on',
     shape: 'square',
@@ -126,12 +124,9 @@ export const groups: Group[] = [
       say: 'NYOH-tah',
       origin: 'Swahili',
       means: 'Star.',
-      why: 'A star gives off its own light. Ages 12 to 15 shine on their own, with their own code and projects.',
+      why: 'A star gives off its own light. Ages {ages} shine on their own, with their own code and projects.',
     },
-    ages: '12 to 15',
     about: 'Proper programming and bigger projects.',
-    min: 12,
-    max: 15,
     level: 3,
     pace: 'Proper code',
     shape: 'triangle',
@@ -146,12 +141,9 @@ export const groups: Group[] = [
       say: 'ZEN-ith',
       origin: 'Arabic, via Latin',
       means: 'The highest point in the sky.',
-      why: 'Nothing sits higher in the sky. Ages 16 to 20 are our top group, getting ready for university and work.',
+      why: 'Nothing sits higher in the sky. Ages {ages} are our top group, getting ready for university and work.',
     },
-    ages: '16 to 20',
     about: 'Bigger projects, and skills for university and first jobs.',
-    min: 16,
-    max: 20,
     level: 4,
     pace: 'Pro level',
     shape: 'diamond',
@@ -321,7 +313,6 @@ export const adultMeaning = {
   means: 'The titan who holds up the sky.',
   why: 'Adults carry a lot, from work to family. Our adult classes give you skills that make the load lighter.',
 }
-export const adultAges = '21+'
 
 
 export const adultPriceAmount = 'GHS 750'

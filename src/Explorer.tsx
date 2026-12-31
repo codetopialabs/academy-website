@@ -1,15 +1,17 @@
 import { useState, type ReactNode } from 'react'
 import { NameWithMeaning } from './components'
-import { adultMeaning, adultName, groups, startLine } from './content'
+import { useAgeGroups } from './ages'
+import { adultMeaning, adultName, startLine } from './content'
 import { SketchShape } from './doodles'
-
-const minAge = 6
-const adultAge = 21
 
 // Pick an age, see the group it belongs to
 // The heading and intro come in as children and sit at the top of the same coloured band
 export function AgePicker({ children }: { children?: ReactNode }) {
-  const [age, setAge] = useState(9)
+  const { groups, adultAge } = useAgeGroups()
+  const minAge = groups[0].min
+  const [picked, setAge] = useState(9)
+  // the ages can arrive after someone has picked one
+  const age = Math.min(Math.max(picked, minAge), adultAge)
   const group = groups.find((g) => age >= g.min && age <= g.max)
 
   const stepButton =
@@ -32,7 +34,7 @@ export function AgePicker({ children }: { children?: ReactNode }) {
             <p key={age} className="pop font-display w-32 text-center text-7xl font-bold tabular-nums" aria-live="polite">
               {age >= adultAge ? (
                 <>
-                  21<span className="align-top text-4xl">+</span>
+                  {adultAge}<span className="align-top text-4xl">+</span>
                 </>
               ) : (
                 age
@@ -62,7 +64,7 @@ export function AgePicker({ children }: { children?: ReactNode }) {
                 className={`flex items-center gap-3 ${group ? 'text-zinc-600 hover:text-black' : 'font-bold text-black'}`}
               >
                 <SketchShape shape="hexagon" color="fill-zinc-300" className="h-4 w-4" />
-                {adultName}, ages 21+ (adults)
+                {adultName}, ages {adultAge}+ (adults)
               </button>
             </li>
           </ul>
@@ -90,7 +92,7 @@ export function AgePicker({ children }: { children?: ReactNode }) {
               </p>
             </div>
             <p className="mt-3 font-mono text-sm text-zinc-600">/ {adultMeaning.say} /</p>
-            <p className="font-inter mt-2 text-zinc-600">Ages 21+</p>
+            <p className="font-inter mt-2 text-zinc-600">Ages {adultAge}+</p>
             <p className="font-inter mt-6 max-w-md text-xl">Classes for adults.</p>
             <a href="/adults/" className="font-inter mt-6 inline-block text-sm font-bold underline underline-offset-4">
               See adult classes
