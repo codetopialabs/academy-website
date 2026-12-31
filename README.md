@@ -26,6 +26,12 @@ public/
 
 ---
 
+## Group ages
+
+The ages for Nova, Orion, Nyota, Zenith and Atlas come from the academy portal, where an admin sets them (Squads → Group ages). Set `VITE_PORTAL_API` to the live portal backend's address in Vercel, and add this site's address to the backend's `CORS_ORIGINS`. Without it, or when the portal can't be reached, the site uses `startAges` in `src/content.ts`.
+
+---
+
 ## Fonts
 
 - **Inter** — body/supporting text
